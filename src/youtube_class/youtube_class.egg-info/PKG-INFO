@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: youtube-class
+Version: 1.7.0
+Summary: Code examples using MLFLOW
+Author-email: Adriana Viana <adriana.vianabio@gmail.com>
+Maintainer-email: Adriana Viana <adriana.vianabio@gmail.com>
+License: MIT
+Keywords: mlflow,machine learning,development,youtube,tutorial
+Classifier: Topic :: Software Development :: Build Tools
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: mlflow==3.6.0
+Requires-Dist: xgboost>=2.0.3
+Requires-Dist: shap==0.46.0
+Requires-Dist: pynvml>=12.0.0
+Requires-Dist: seaborn>=0.13.2
+Requires-Dist: ucimlrepo>=0.0.7
+Requires-Dist: keras>=3.8.0
+Requires-Dist: torch>=2.6.0
+Requires-Dist: fastapi[standard]>=0.115.13
+Requires-Dist: pydantic>=2.11.7
+Requires-Dist: ipython>=8.32.0
+Requires-Dist: jupyter>=1.1.1

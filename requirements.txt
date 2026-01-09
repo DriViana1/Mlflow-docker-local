@@ -1,0 +1,12 @@
+plotly
+numpy
+mlflow
+pandas
+transformers
+torch
+torchvision
+datasets
+tqdm
+ctranslate2
+scikit-learn==1.8.0
+

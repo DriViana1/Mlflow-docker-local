@@ -1,0 +1,31 @@
+artifact_path: /Users/adrianaviana/Documents/MLOps/mlruns/0/models/m-8e84270746454a8599e3d06bd4223065/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.1
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.6.1
+is_signature_from_type_hint: false
+mlflow_version: 3.7.0
+model_id: m-8e84270746454a8599e3d06bd4223065
+model_size_bytes: 4201
+model_uuid: m-8e84270746454a8599e3d06bd4223065
+prompts: null
+run_id: 182e35f8a6af48a3bdc2b26316720ede
+signature:
+  inputs: '[{"type": "double", "name": "sepal length (cm)", "required": true}, {"type":
+    "double", "name": "sepal width (cm)", "required": true}, {"type": "double", "name":
+    "petal length (cm)", "required": true}, {"type": "double", "name": "petal width
+    (cm)", "required": true}]'
+  outputs: '[{"type": "integer", "name": "species", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-12-23 17:13:34.800612'

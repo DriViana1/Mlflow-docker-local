@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-class"
+version = "1.7.0"
+description = "Code examples using MLFLOW"
+
+authors = [
+  { name = "Adriana Viana", email = "adriana.vianabio@gmail.com" }
+]
+
+maintainers = [
+  { name = "Adriana Viana", email = "adriana.vianabio@gmail.com" }
+]
+
+requires-python = ">=3.13"
+
+keywords = ["mlflow", "machine learning", "development", "youtube", "tutorial"]
+
+classifiers = [
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+dependencies = [
+  "mlflow==3.6.0",
+  "xgboost>=2.0.3",
+  "shap==0.50.0",
+  "pynvml>=12.0.0",
+  "seaborn>=0.13.2",
+  "ucimlrepo>=0.0.7",
+  "keras>=3.8.0",
+  "torch>=2.6.0",
+  "fastapi[standard]>=0.115.13",
+  "pydantic>=2.11.7",
+  "ipython>=8.32.0",
+  "jupyter>=1.1.1"
+]
+
+[project.scripts]
+train_multi_model = "youtube_class.multi_model_entrypoint:train_multi_model"
+inference_multimodel = "youtube_class.multi_model_entrypoint:inference_multimodel"
+
+iris_clf_train = "youtube_class.iris_train_model:main"
+iris_clf_inference = "youtube_class.iris_inference:main"
+iris_clf_serving_enpoints = "youtube_class.iris_online_inference:mlflow_endpoints"
+iris_clf_online_inference_csv = "youtube_class.iris_online_inference:predict_csv"
+iris_clf_online_inference_json = "youtube_class.iris_online_inference:predict_json"
+iris_clf_online_inference_invjson = "youtube_class.iris_online_inference:invocation_json"
+
+digit_recog_train = "digit_recognition.train:main"
+digit_recog_inference = "digit_recognition.inference:main"
+digit_recog_online_inference = "digit_recognition.online_inference:main"
+
+walmart_reg_train = "walmart_sales_regression.train:main"
+walmart_reg_inference = "walmart_sales_regression.inference:main"
+walmart_reg_online_inference = "walmart_sales_regression.online_inference:main"
+
+diabetes_pred_train = "diabetes_prediction.train:main"
+diabetes_pred_inference = "diabetes_prediction.inference:main"
+diabetes_pred_online_inferece = "diabetes_prediction.online_inference:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

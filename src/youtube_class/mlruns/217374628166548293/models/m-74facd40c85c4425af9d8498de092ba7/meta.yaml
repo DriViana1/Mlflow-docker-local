@@ -1,0 +1,10 @@
+artifact_location: file:///Users/adrianaviana/Documents/MLOps/src/youtube_class/mlruns/217374628166548293/models/m-74facd40c85c4425af9d8498de092ba7/artifacts
+creation_timestamp: 1767053138612
+experiment_id: '217374628166548293'
+last_updated_timestamp: 1767053140009
+model_id: m-74facd40c85c4425af9d8498de092ba7
+model_type: null
+name: classifier_model
+source_run_id: 605e074b6e6c4d96a8de1d003f440453
+status: 2
+status_message: null

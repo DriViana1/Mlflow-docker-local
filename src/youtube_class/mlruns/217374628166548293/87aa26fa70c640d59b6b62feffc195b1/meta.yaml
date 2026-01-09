@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/adrianaviana/Documents/MLOps/src/youtube_class/mlruns/217374628166548293/87aa26fa70c640d59b6b62feffc195b1/artifacts
+end_time: 1767052841980
+entry_point_name: ''
+experiment_id: '217374628166548293'
+lifecycle_stage: active
+run_id: 87aa26fa70c640d59b6b62feffc195b1
+run_name: hilarious-fish-887
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767052841976
+status: 4
+tags: []
+user_id: adrianaviana

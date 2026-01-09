@@ -1,0 +1,18 @@
+[console_scripts]
+diabetes_pred_inference = diabetes_prediction.inference:main
+diabetes_pred_online_inferece = diabetes_prediction.online_inference:main
+diabetes_pred_train = diabetes_prediction.train:main
+digit_recog_inference = digit_recognition.inference:main
+digit_recog_online_inference = digit_recognition.online_inference:main
+digit_recog_train = digit_recognition.train:main
+inference_multimodel = youtube_class.multi_model_entrypoint:inference_multimodel
+iris_clf_inference = youtube_class.iris_inference:main
+iris_clf_online_inference_csv = youtube_class.iris_online_inference:predict_csv
+iris_clf_online_inference_invjson = youtube_class.iris_online_inference:invocation_json
+iris_clf_online_inference_json = youtube_class.iris_online_inference:predict_json
+iris_clf_serving_enpoints = youtube_class.iris_online_inference:mlflow_endpoints
+iris_clf_train = youtube_class.iris_train_model:main
+train_multi_model = youtube_class.multi_model_entrypoint:train_multi_model
+walmart_reg_inference = walmart_sales_regression.inference:main
+walmart_reg_online_inference = walmart_sales_regression.online_inference:main
+walmart_reg_train = walmart_sales_regression.train:main

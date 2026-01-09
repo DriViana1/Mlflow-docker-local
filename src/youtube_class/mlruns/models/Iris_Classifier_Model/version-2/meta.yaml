@@ -1,0 +1,15 @@
+creation_timestamp: 1767053140016
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1767053140016
+model_id: m-74facd40c85c4425af9d8498de092ba7
+name: Iris_Classifier_Model
+run_id: 605e074b6e6c4d96a8de1d003f440453
+run_link: null
+source: models:/m-74facd40c85c4425af9d8498de092ba7
+status: READY
+status_message: null
+storage_location: file:///Users/adrianaviana/Documents/MLOps/src/youtube_class/mlruns/217374628166548293/models/m-74facd40c85c4425af9d8498de092ba7/artifacts
+user_id: null
+version: 2

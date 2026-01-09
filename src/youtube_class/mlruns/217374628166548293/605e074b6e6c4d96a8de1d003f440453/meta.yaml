@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/adrianaviana/Documents/MLOps/src/youtube_class/mlruns/217374628166548293/605e074b6e6c4d96a8de1d003f440453/artifacts
+end_time: 1767053140020
+entry_point_name: ''
+experiment_id: '217374628166548293'
+lifecycle_stage: active
+run_id: 605e074b6e6c4d96a8de1d003f440453
+run_name: Iris_Classifier
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1767053138607
+status: 3
+tags: []
+user_id: adrianaviana

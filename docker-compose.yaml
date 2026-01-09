@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: mlflow-postgres
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: mlflowpassword
+      POSTGRES_DB: mlflowdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: 
+      - mlflow-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: mlflow-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes: 
+      - minio-data:/data  
+    networks: 
+      - mlflow-network
+
+  minio-init:
+    image: minio/mc
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "configs:
+      sleep 5;
+      mc alias set local http://minio:9000 minioadmin minioadmin123;
+      mc mb -p local/mlflow || true;
+      "
+    networks:
+      - mlflow-network
+
+  mlflow:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: mlflow-server
+    depends_on:
+      - postgres
+      - minio
+    ports:
+      - "3000:3000"
+    environment:
+      MLFLOW_TRACKING_URI: postgresql://mlflow:mlflowpassword@postgres:5432/mlflowdb
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin123
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      BUCKET_NAME: mlflow
+      MLFLOW_TRACKING_USERNAME: administrator
+      MLFLOW_TRACKING_PASSWORD: YourPassword
+    command: >
+      mlflow server
+        --backend-store-uri postgresql://mlflow:mlflowpassword@postgres:5432/mlflowdb
+        --default-artifact-root s3://mlflow
+        --host 0.0.0.0
+        --port 3000
+    volumes:
+      - /Users/adrianaviana/Documents/MLOps:/app
+    networks: 
+      - mlflow-network
+
+volumes:
+  postgres-data:
+  minio-data:
+
+networks:
+  mlflow-network:
+    driver: bridge
