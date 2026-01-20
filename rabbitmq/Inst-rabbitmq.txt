@@ -1,0 +1,68 @@
+#RabbitMQ - broker de comunicacao assincrona entre sistemas. Envia a mensagem e ele encaminha para outros sistemas.
+#Composto de Producer -> Exchanger -> Queue -> Consumer 
+#Bind - Ligacao entre Exchange e Queue, com a routing key (chave de roteamento para uma determinada fila)
+#Direct Exchange - Envia a mensagem para a fila que corresponde exatamente a routing key.
+#Fanout Exchange - Envia a mensagem para todas as filas vinculadas, ignorando a routing key.
+#Topic Exchange - Envia a mensagem para filas com base em um padrão de routing key (usa curingas).
+
+#Simulador rabbitmq - tryrabbitmq.com
+#Para criar novos nodes, e necessario criar novos containers. Cada container = 1 node. Para que eles se comuniquem entre si, é necessario criar uma network docker
+# com a erlang.cookie compartilhada.
+# Exemplo:
+# services:
+#   rabbit1:
+#     image: rabbitmq:3.13-management
+#     hostname: rabbit1
+#     container_name: rabbit1
+#     environment:
+#       RABBITMQ_ERLANG_COOKIE: supersecretcookie
+#     ports:
+#       - "15672:15672"   # UI
+#       - "5672:5672"
+#     networks:
+#       - rabbitnet
+
+#   rabbit2:
+#     image: rabbitmq:3.13-management
+#     hostname: rabbit2
+#     container_name: rabbit2
+#     environment:
+#       RABBITMQ_ERLANG_COOKIE: supersecretcookie
+#     depends_on:
+#       - rabbit1
+#     networks:
+#       - rabbitnet
+
+
+Para criar comunicacao entre dois nodes.
+Crie um container separado ou um servidor local do rabbitmq.
+Regras- Precisam estar na mesma 'rede' e o segundo precisa receber a informacao do erlang code gerado na pasta mapeada inicialmente.
+Declare como environment no container.
+
+services:
+  rabbit2:
+    image: rabbitmq:4.2.2-management
+    hostname: rabbit2
+    container_name: rabbit2
+    environment:
+      RABBITMQ_ERLANG_COOKIE: key
+    networks:
+      - mlops_mlflow-network 
+
+networks:
+  mlops_mlflow-network:
+    external: true
+
+valide a rede que o container principal esta executando.
+docker network ls
+
+em seguida, acesse o container 2 e execute
+docker exec -it rabbit2 bash
+
+rabbitmqctl stop_app
+rabbitmqctl reset
+rabbitmqctl join_cluster rabbit@rabbit1
+rabbitmqctl start_app
+
+
+atualize a pagina do rabbit e os dois nodes vao estar disponiveis.

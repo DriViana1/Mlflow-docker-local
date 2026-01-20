@@ -69,10 +69,27 @@ services:
       - /Users/adrianaviana/Documents/MLOps:/app
     networks: 
       - mlflow-network
+  rabbitmq:
+    image: rabbitmq:4.2.2-management
+    hostname: rabbit1
+    container_name: mlflow-rabbitmq    
+    restart: 
+      always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - /Users/adrianaviana/Documents/MLOps/data:/var/lib/rabbitmq/
+    environment:
+      RABBITMQ_DEFAULT_USER: adriviana
+      RABBITMQ_DEFAULT_PASS: adriviana
+    networks:
+      - mlflow-network  
 
 volumes:
   postgres-data:
   minio-data:
+
 
 networks:
   mlflow-network:

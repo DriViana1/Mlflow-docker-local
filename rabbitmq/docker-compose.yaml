@@ -1,0 +1,13 @@
+services:
+  rabbit2:
+    image: rabbitmq:4.2.2-management
+    hostname: rabbit2
+    container_name: rabbit2
+    environment:
+      RABBITMQ_ERLANG_COOKIE: PFTZOASLCENJJNUXPZHM
+    networks:
+      - mlops_mlflow-network 
+
+networks:
+  mlops_mlflow-network:
+    external: true
